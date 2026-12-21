@@ -999,9 +999,6 @@ class EntityTest extends TestCase
         $this->assertEquals($data, $entity->toArray());
     }
 
-    /**
-     * Test toArray recursive.
-     */
     public function testToArrayRecursive(): void
     {
         $data = ['id' => 1, 'name' => 'James', 'age' => 20, 'phones' => ['123', '457']];
@@ -1690,9 +1687,6 @@ class EntityTest extends TestCase
         $this->assertSame('nikola', $entity->getInvalidField('title'));
     }
 
-    /**
-     * Tests getInvalidFieldNull
-     */
     public function testGetInvalidFieldNull(): void
     {
         $entity = new Entity();

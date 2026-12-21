@@ -91,8 +91,6 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
     protected ?string $returnType = null;
 
     /**
-     * Constructor.
-     *
      * When a value is set, the syntax generated is
      * `CASE case_value WHEN when_value ... END` (simple case),
      * where the `when_value`'s are compared against the
@@ -116,7 +114,10 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
             if (
                 $value !== null
                 && !is_scalar($value)
-                && (!is_object($value) || $value instanceof Closure)
+                && (
+                    !is_object($value)
+                    || $value instanceof Closure
+                )
             ) {
                 throw new InvalidArgumentException(sprintf(
                     'The `$value` argument must be either `null`, a scalar value, an object, '
@@ -400,7 +401,10 @@ class CaseStatementExpression implements ExpressionInterface, TypedResultInterfa
         if (
             $result !== null
             && !is_scalar($result)
-            && (!is_object($result) || $result instanceof Closure)
+            && (
+                !is_object($result)
+                || $result instanceof Closure
+            )
         ) {
             throw new InvalidArgumentException(sprintf(
                 'The `$result` argument must be either `null`, a scalar value, an object, '

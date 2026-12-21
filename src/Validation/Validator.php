@@ -165,9 +165,6 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
      */
     protected bool $stopOnFailure = false;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         $this->useI18n ??= function_exists('\Cake\I18n\__d');

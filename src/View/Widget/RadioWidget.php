@@ -58,8 +58,6 @@ class RadioWidget extends BasicWidget
     protected LabelWidget $label;
 
     /**
-     * Constructor
-     *
      * This class uses a few templates:
      *
      * - `radio` Used to generate the input for a radio button.
@@ -219,7 +217,10 @@ class RadioWidget extends BasicWidget
 
         if (
             $data['label'] === false
-            && ($nestedInput || !str_contains($this->templates->get('radioWrapper'), '{{input}}'))
+            && (
+                $nestedInput
+                || !str_contains($this->templates->get('radioWrapper'), '{{input}}')
+            )
         ) {
             $label = $input;
             $input = '';

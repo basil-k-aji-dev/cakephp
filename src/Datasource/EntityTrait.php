@@ -351,7 +351,10 @@ trait EntityTrait
             if (
                 $this->isOriginalField($name)
                 && !array_key_exists($name, $this->original)
-                && ($isDynamic || isset($this->assignedProps[$name]))
+                && (
+                    $isDynamic
+                    || isset($this->assignedProps[$name])
+                )
             ) {
                 /** @phpstan-ignore-next-line method.nonObject */
                 $existing = $isDynamic ? $this->dynamicFields[$name] : $ref->getRawValue($this);
@@ -1568,8 +1571,6 @@ trait EntityTrait
     }
 
     /**
-     * Clear the reflection cache.
-     *
      * Useful for testing where entity classes may be dynamically defined.
      */
     public static function clearReflectionCache(): void

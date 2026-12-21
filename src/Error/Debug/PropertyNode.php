@@ -22,17 +22,12 @@ namespace Cake\Error\Debug;
 class PropertyNode implements NodeInterface
 {
     /**
-     * Constructor
-     *
      * @param string $name The property name
      * @param string|null $visibility The visibility of the property.
      * @param \Cake\Error\Debug\NodeInterface $value The property value node.
      */
     public function __construct(private string $name, private ?string $visibility, private NodeInterface $value) {}
 
-    /**
-     * Get the value
-     */
     public function getValue(): NodeInterface
     {
         return $this->value;

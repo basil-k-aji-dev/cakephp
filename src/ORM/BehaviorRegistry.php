@@ -57,8 +57,6 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
     protected array $finderMap = [];
 
     /**
-     * Constructor
-     *
      * @param \Cake\ORM\Table|null $table The table this registry is attached to.
      */
     public function __construct(?Table $table = null)
@@ -233,7 +231,7 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
     public function unload(string $name): static
     {
         $instance = $this->get($name);
-        $result = parent::unload($name);
+        parent::unload($name);
 
         foreach (array_keys($instance->implementedMethods()) as $method) {
             unset($this->methodMap[$method]);
@@ -243,7 +241,7 @@ class BehaviorRegistry extends ObjectRegistry implements EventDispatcherInterfac
             unset($this->finderMap[$finder]);
         }
 
-        return $result;
+        return $this;
     }
 
     /**

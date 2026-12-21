@@ -60,8 +60,6 @@ class TimestampBehaviorTest extends TestCase
     }
 
     /**
-     * testImplementedEventsCustom
-     *
      * The behavior allows for handling any event - test an example
      */
     public function testImplementedEventsCustom(): void
@@ -77,8 +75,6 @@ class TimestampBehaviorTest extends TestCase
     }
 
     /**
-     * testCreatedAbsent
-     *
      * @triggers Model.beforeSave
      */
     public function testCreatedAbsent(): void
@@ -97,8 +93,6 @@ class TimestampBehaviorTest extends TestCase
     }
 
     /**
-     * testCreatedPresent
-     *
      * @triggers Model.beforeSave
      */
     public function testCreatedPresent(): void
@@ -117,8 +111,6 @@ class TimestampBehaviorTest extends TestCase
     }
 
     /**
-     * testCreatedNotNew
-     *
      * @triggers Model.beforeSave
      */
     public function testCreatedNotNew(): void
@@ -137,8 +129,6 @@ class TimestampBehaviorTest extends TestCase
     }
 
     /**
-     * testModifiedAbsent
-     *
      * @triggers Model.beforeSave
      */
     public function testModifiedAbsent(): void
@@ -158,8 +148,6 @@ class TimestampBehaviorTest extends TestCase
     }
 
     /**
-     * testModifiedPresent
-     *
      * @triggers Model.beforeSave
      */
     public function testModifiedPresent(): void
@@ -204,8 +192,6 @@ class TimestampBehaviorTest extends TestCase
     }
 
     /**
-     * testTimeInstanceCreation
-     *
      * @triggers Model.beforeSave
      */
     public function testTimeInstanceCreation(): void
@@ -245,8 +231,6 @@ class TimestampBehaviorTest extends TestCase
     }
 
     /**
-     * testInvalidEventConfig
-     *
      * @triggers Model.beforeSave
      */
     public function testInvalidEventConfig(): void
@@ -264,9 +248,6 @@ class TimestampBehaviorTest extends TestCase
         $this->Behavior->handleEvent($event, $entity);
     }
 
-    /**
-     * testGetTimestamp
-     */
     public function testGetTimestamp(): void
     {
         $previousTestNow = DateTime::getTestNow();
@@ -290,9 +271,6 @@ class TimestampBehaviorTest extends TestCase
         }
     }
 
-    /**
-     * testGetTimestampPersists
-     */
     public function testGetTimestampPersists(): void
     {
         $table = $this->getTableInstance();
@@ -308,9 +286,6 @@ class TimestampBehaviorTest extends TestCase
         );
     }
 
-    /**
-     * testGetTimestampRefreshes
-     */
     public function testGetTimestampRefreshes(): void
     {
         $table = $this->getTableInstance();
@@ -326,9 +301,6 @@ class TimestampBehaviorTest extends TestCase
         );
     }
 
-    /**
-     * testSetTimestampExplicit
-     */
     public function testSetTimestampExplicit(): void
     {
         $table = $this->getTableInstance();
@@ -345,9 +317,6 @@ class TimestampBehaviorTest extends TestCase
         );
     }
 
-    /**
-     * testTouch
-     */
     public function testTouch(): void
     {
         $table = $this->getTableInstance();
@@ -366,9 +335,6 @@ class TimestampBehaviorTest extends TestCase
         $this->assertNull($entity->created, 'Created field is NOT expected to change');
     }
 
-    /**
-     * testTouchNoop
-     */
     public function testTouchNoop(): void
     {
         $table = $this->getTableInstance();
@@ -391,9 +357,6 @@ class TimestampBehaviorTest extends TestCase
         $this->assertNull($entity->created, 'Created field is NOT expected to change');
     }
 
-    /**
-     * testTouchCustomEvent
-     */
     public function testTouchCustomEvent(): void
     {
         $table = $this->getTableInstance();

@@ -330,8 +330,8 @@ class EagerLoader
 
             if ($options instanceof EagerLoadable) {
                 $options = $options->asContainArray();
-                $table = key($options);
-                $options = current($options);
+                $table = (string)key($options);
+                $options = $options[$table];
             }
 
             if (isset($this->containOptions[$table])) {
@@ -672,7 +672,10 @@ class EagerLoader
                 // be attached to joined associations.
                 if (
                     !str_contains($path, '.')
-                    && (!array_key_exists($path, $collected) || !array_key_exists($alias, $collected[$path]))
+                    && (
+                        !array_key_exists($path, $collected)
+                        || !array_key_exists($alias, $collected[$path])
+                    )
                 ) {
                     $message = "Unable to load `{$path}` association. Ensure foreign key in `{$alias}` is selected.";
                     throw new InvalidArgumentException($message);

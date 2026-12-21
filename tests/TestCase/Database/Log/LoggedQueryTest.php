@@ -392,7 +392,7 @@ class LoggedQueryTest extends TestCase
                 'LoggedQuery redactor must return [string $query, array $params]; got string.',
             );
 
-            (string)$query;
+            $query->__toString();
         } finally {
             LoggedQuery::setRedactor(null);
         }
@@ -444,7 +444,7 @@ class LoggedQueryTest extends TestCase
             $this->expectException(RuntimeException::class);
             $this->expectExceptionMessage('redactor blew up');
 
-            (string)$query;
+            $query->__toString();
         } finally {
             LoggedQuery::setRedactor(null);
         }

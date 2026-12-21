@@ -193,8 +193,6 @@ class Session
     }
 
     /**
-     * Constructor.
-     *
      * ### Configuration:
      *
      * - timeout: The time in minutes that a session can be idle and remain valid.
@@ -681,9 +679,6 @@ class Session
         $this->configureSessionLifetime($lifetime);
     }
 
-    /**
-     * Configure session lifetime
-     */
     protected function configureSessionLifetime(int $lifetime): void
     {
         if ($lifetime !== 0) {

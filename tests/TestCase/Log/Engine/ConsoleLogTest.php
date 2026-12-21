@@ -99,9 +99,6 @@ class ConsoleLogTest extends TestCase
         );
     }
 
-    /**
-     * Test json formatter
-     */
     public function testJsonFormatter(): void
     {
         $filename = tempnam(sys_get_temp_dir(), 'cake_log_test');

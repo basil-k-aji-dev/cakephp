@@ -123,6 +123,7 @@ class RequestTest extends TestCase
             ["part-\ntwo"],
             ["part-\rtwo"],
             ["part-\r\ntwo"],
+            ["part-two\n"],
             ["part-\ttwo"],
             ['part two'],
         ];
@@ -261,9 +262,6 @@ class RequestTest extends TestCase
         $this->assertSame($data, $request->getBody()->__toString());
     }
 
-    /**
-     * Test the default headers
-     */
     public function testDefaultHeaders(): void
     {
         $request = new Request();

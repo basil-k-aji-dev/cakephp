@@ -259,6 +259,6 @@ class AttributesListCommand extends Command
             return $value;
         }
 
-        return '...' . substr($value, -(int)($maxLength - 3));
+        return '...' . substr($value, -($maxLength - 3));
     }
 }

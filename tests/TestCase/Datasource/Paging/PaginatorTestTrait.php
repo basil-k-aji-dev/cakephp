@@ -37,9 +37,6 @@ trait PaginatorTestTrait
      */
     protected $Paginator;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -69,9 +66,6 @@ trait PaginatorTestTrait
         };
     }
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -292,6 +286,7 @@ trait PaginatorTestTrait
                     'sortableFields' => null,
                     'finder' => 'all',
                     'maxSortKeys' => 3,
+                    'stableSort' => false,
                 ],
             $result,
         );
@@ -306,6 +301,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -342,6 +338,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'scope' => null,
             'maxSortKeys' => 3,
+            'stableSort' => false,
         ];
         $this->assertEquals($expected, $result);
 
@@ -363,6 +360,7 @@ trait PaginatorTestTrait
             'scope' => 'nonexistent',
             'sortableFields' => null,
             'maxSortKeys' => 3,
+            'stableSort' => false,
         ];
         $this->assertEquals($expected, $result);
 
@@ -384,6 +382,7 @@ trait PaginatorTestTrait
             'scope' => 'scope',
             'sortableFields' => null,
             'maxSortKeys' => 3,
+            'stableSort' => false,
         ];
         $this->assertEquals($expected, $result);
     }
@@ -414,6 +413,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'scope' => null,
             'maxSortKeys' => 3,
+            'stableSort' => false,
         ];
         $this->assertEquals($expected, $result);
     }
@@ -442,6 +442,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -475,6 +476,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -511,6 +513,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -536,6 +539,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -555,6 +559,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -586,6 +591,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -611,6 +617,7 @@ trait PaginatorTestTrait
             'sortableFields' => null,
             'finder' => 'all',
             'maxSortKeys' => 3,
+            'stableSort' => false,
             'scope' => null,
         ];
         $this->assertEquals($expected, $result);
@@ -739,8 +746,6 @@ trait PaginatorTestTrait
     }
 
     /**
-     * testValidateSortRetainsOriginalSortValue
-     *
      * @see https://github.com/cakephp/cakephp/issues/11740
      */
     public function testValidateSortRetainsOriginalSortValue(): void

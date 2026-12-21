@@ -69,7 +69,7 @@ class XmlTest extends TestCase
         $xml = '<tag>value</tag>';
         $obj = Xml::build($xml);
         $this->assertInstanceOf(SimpleXMLElement::class, $obj);
-        $this->assertSame('tag', (string)$obj->getName());
+        $this->assertSame('tag', $obj->getName());
         $this->assertSame('value', (string)$obj);
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?><tag>value</tag>';
@@ -180,9 +180,6 @@ class XmlTest extends TestCase
         ];
     }
 
-    /**
-     * testBuildInvalidData
-     */
     #[DataProvider('invalidDataProvider')]
     public function testBuildInvalidData(string $value): void
     {
@@ -826,9 +823,6 @@ close to 5 million globally.
         $this->assertSame($expected, Xml::toArray($obj));
     }
 
-    /**
-     * testRss
-     */
     public function testRss(): void
     {
         $rss = file_get_contents(CORE_TESTS . 'Fixture/rss.xml');
@@ -904,9 +898,6 @@ close to 5 million globally.
         $this->assertXmlStringEqualsXmlString($xmlText, $rssAsSimpleXML->asXML());
     }
 
-    /**
-     * testXmlRpc
-     */
     public function testXmlRpc(): void
     {
         $xml = Xml::build('<methodCall><methodName>test</methodName><params /></methodCall>');
@@ -990,9 +981,6 @@ close to 5 million globally.
         $this->assertXmlStringEqualsXmlString($xmlText, $xml->asXML());
     }
 
-    /**
-     * testSoap
-     */
     public function testSoap(): void
     {
         $xmlRequest = Xml::build(CORE_TESTS . 'Fixture/soap_request.xml', ['readFile' => true]);
@@ -1047,9 +1035,6 @@ close to 5 million globally.
         $this->assertXmlStringEqualsXmlString($xmlText, $xmlRequest->asXML());
     }
 
-    /**
-     * testNamespace
-     */
     public function testNamespace(): void
     {
         $xml = <<<XML

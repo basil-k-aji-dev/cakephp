@@ -22,9 +22,6 @@ use Cake\Console\ConsoleOptionParser;
 use Cake\Console\HelpFormatter;
 use Cake\TestSuite\TestCase;
 
-/**
- * HelpFormatterTest
- */
 class HelpFormatterTest extends TestCase
 {
     /**
@@ -424,9 +421,6 @@ class HelpFormatterTest extends TestCase
         $this->assertXmlStringEqualsXmlString($expected, $result, 'Help does not match');
     }
 
-    /**
-     * Test XML help as object
-     */
     public function testXmlHelpAsObject(): void
     {
         $parser = new ConsoleOptionParser('mycommand', false);

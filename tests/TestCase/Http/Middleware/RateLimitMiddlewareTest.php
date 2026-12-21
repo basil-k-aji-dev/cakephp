@@ -181,9 +181,6 @@ class RateLimitMiddlewareTest extends TestCase
         $middleware->process($request1, $this->handler);
     }
 
-    /**
-     * Test cost callback
-     */
     public function testCostCallback(): void
     {
         $middleware = new RateLimitMiddleware([

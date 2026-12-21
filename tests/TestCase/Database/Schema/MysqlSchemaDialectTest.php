@@ -2122,9 +2122,6 @@ class MysqlSchemaDialectTest extends TestCase
         $this->assertTextEquals($expected, $result[0]);
     }
 
-    /**
-     * test dropSql
-     */
     public function testDropSql(): void
     {
         $driver = $this->getMockedDriver();

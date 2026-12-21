@@ -48,8 +48,6 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
     protected Controller $controller;
 
     /**
-     * Constructor
-     *
      * @param \Cake\Container\ContainerInterface $container The container to build controllers with.
      */
     public function __construct(protected ContainerInterface $container) {}
@@ -100,7 +98,7 @@ class ControllerFactory implements ControllerFactoryInterface, RequestHandlerInt
                 }
             }
             if ($hasComponents) {
-                $controller = $reflection->newInstance(request: $request, components: $components);
+                $controller = $reflection->newInstanceArgs(['request' => $request, 'components' => $components]);
             } else {
                 $controller = $reflection->newInstance($request);
             }

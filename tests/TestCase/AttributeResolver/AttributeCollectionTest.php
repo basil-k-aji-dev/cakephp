@@ -616,9 +616,6 @@ class AttributeCollectionTest extends TestCase
         $this->assertCount(1, $routeMethods);
     }
 
-    /**
-     * Test toArray and toList return hydrated objects
-     */
     public function testToArrayAndToListReturnHydratedObjects(): void
     {
         $data = [

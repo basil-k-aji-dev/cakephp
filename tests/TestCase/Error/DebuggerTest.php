@@ -562,9 +562,6 @@ class DebuggerTest extends TestCase
         $this->assertTextEquals($expected, $result);
     }
 
-    /**
-     * test getInstance.
-     */
     public function testGetInstance(): void
     {
         $result = Debugger::getInstance();
@@ -595,9 +592,6 @@ class DebuggerTest extends TestCase
         $this->assertMatchesRegularExpression("/'foo' => \[\s+'' \=\> \[maximum depth reached\]/", $output);
     }
 
-    /**
-     * test trace exclude
-     */
     public function testTraceExclude(): void
     {
         $result = Debugger::trace();
@@ -748,9 +742,6 @@ class DebuggerTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * test formatHtmlMessage
-     */
     public function testFormatHtmlMessage(): void
     {
         $output = Debugger::formatHtmlMessage('Some `code` to `replace`');

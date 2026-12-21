@@ -972,9 +972,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::custom('123.45', '/(?<!\\S)\\d++(?!\\S)/'));
     }
 
-    /**
-     * testDateTimeObject
-     */
     public function testDateTimeObject(): void
     {
         $dateTime = new DateTime();
@@ -1707,9 +1704,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::datetime('2009-W21-2T01:22', 'iso8601'));
     }
 
-    /**
-     * Test localizedTime
-     */
     public function testLocalizedTime(): void
     {
         $this->assertTrue(Validation::localizedTime(new ChronosTime()));
@@ -1974,7 +1968,7 @@ class ValidationTest extends TestCase
             ['+1234', null, true],
             [(float)1234, null, true],
             [(float)1234, null, true],
-            [(int)1234, null, true],
+            [1234, null, true],
 
             // value, null, false
             ['', null, false],
@@ -2005,7 +1999,7 @@ class ValidationTest extends TestCase
             ['', true, false],
             ['string', true, false],
             ['1234.', true, false],
-            [(int)1234, true, false],
+            [1234, true, false],
             ['1234', true, false],
             ['-1234', true, false],
             ['+1234', true, false],
@@ -2033,7 +2027,7 @@ class ValidationTest extends TestCase
             [.00, 2, false],
             [(float)1234, 1, false],
             [(float)1234, 1, false],
-            [(int)1234, 1, false],
+            [1234, 1, false],
             [1234.5678, 3, false],
             [-1234.5678, 3, false],
             [1234.5678, 3, false],
@@ -2230,9 +2224,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::ip('2001:0db8:85a3:0000:0000:8a2e:0370:7334', 'ipv4'), 'IPv6 is not valid IPv4');
     }
 
-    /**
-     * testIp v6
-     */
     public function testIpv6(): void
     {
         $this->assertTrue(Validation::ip('2001:0db8:85a3:0000:0000:8a2e:0370:7334', 'IPv6'));
@@ -2281,8 +2272,10 @@ class ValidationTest extends TestCase
 
         $this->assertFalse(Validation::ipOrRange('192.168.1'));
         $this->assertFalse(Validation::ipOrRange('192.168.1.0/33'));
+        $this->assertFalse(Validation::ipOrRange('192.168.1.0/24.5'));
         $this->assertFalse(Validation::ipOrRange('2001:db8'));
         $this->assertFalse(Validation::ipOrRange('2001:db8::/1111'));
+        $this->assertFalse(Validation::ipOrRange('2001:db8::/1e2'));
     }
 
     /**
@@ -2559,9 +2552,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::range(2.099, 2.1, 3.2));
     }
 
-    /**
-     * Test range type checks
-     */
     public function testRangeTypeChecks(): void
     {
         $this->assertFalse(Validation::range('\x028', 1, 5), 'hexish encoding fails');
@@ -3077,9 +3067,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::longitude('-190.52236'));
     }
 
-    /**
-     * Test isArray
-     */
     public function testIsArray(): void
     {
         $this->assertTrue(Validation::isArray([]));
@@ -3090,9 +3077,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::isArray(10));
     }
 
-    /**
-     * Test isScalar
-     */
     public function testIsScalar(): void
     {
         $this->assertTrue(Validation::isScalar(1));
@@ -3105,9 +3089,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::isScalar(null));
     }
 
-    /**
-     * Test isInteger
-     */
     public function testIsInteger(): void
     {
         $this->assertTrue(Validation::isInteger(-10));
@@ -3130,9 +3111,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::isInteger(false));
     }
 
-    /**
-     * Test ascii
-     */
     public function testAscii(): void
     {
         $this->assertTrue(Validation::ascii('1 big blue bus.'));
@@ -3154,9 +3132,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::ascii('some' . "\xf0\x90\x80\x80" . 'value'));
     }
 
-    /**
-     * Test utf8 basic
-     */
     public function testUtf8Basic(): void
     {
         $this->assertFalse(Validation::utf8([]));
@@ -3183,9 +3158,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::utf8("\xfe\xfe"));
     }
 
-    /**
-     * Test utf8 extended
-     */
     public function testUtf8Extended(): void
     {
         $this->assertFalse(Validation::utf8([], ['extended' => true]));
@@ -3212,9 +3184,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::utf8("\xfe\xfe", ['extended' => true]));
     }
 
-    /**
-     * Test numElements
-     */
     public function testNumElements(): void
     {
         $array = ['cake', 'php'];
@@ -3233,18 +3202,12 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::numElements(true, Validation::COMPARE_EQUAL, 0));
     }
 
-    /**
-     * Test ImageSize InvalidArgumentException
-     */
     public function testImageSizeInvalidArgumentException(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->assertTrue(Validation::imageSize([], []));
     }
 
-    /**
-     * Test imageSize
-     */
     public function testImageSize(): void
     {
         $image = WWW_ROOT . 'test_theme' . DS . 'img' . DS . 'test.jpg';
@@ -3346,9 +3309,6 @@ class ValidationTest extends TestCase
         ];
     }
 
-    /**
-     * Test imageHeight
-     */
     public function testImageHeight(): void
     {
         $image = WWW_ROOT . 'test_theme' . DS . 'img' . DS . 'test.jpg';
@@ -3363,9 +3323,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::imageHeight($upload, Validation::COMPARE_EQUAL, 3000));
     }
 
-    /**
-     * Test imageWidth
-     */
     public function testImageWidth(): void
     {
         $image = WWW_ROOT . 'test_theme' . DS . 'img' . DS . 'test.jpg';
@@ -3380,9 +3337,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::imageWidth($upload, Validation::COMPARE_EQUAL, 3000));
     }
 
-    /**
-     * Test hexColor
-     */
     public function testHexColor(): void
     {
         $this->assertTrue(Validation::hexColor('#F01234'));
@@ -3394,9 +3348,6 @@ class ValidationTest extends TestCase
         $this->assertFalse(Validation::hexColor('ffffff'));
     }
 
-    /**
-     * Test IBAN
-     */
     public function testIban(): void
     {
         $this->assertTrue(Validation::iban('AD1200012030200359100100'));

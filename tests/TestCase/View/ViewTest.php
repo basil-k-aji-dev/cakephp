@@ -2025,9 +2025,6 @@ class ViewTest extends TestCase
         $this->assertTrue($autoLayout);
     }
 
-    /**
-     * testDisableAutoLayout
-     */
     public function testDisableAutoLayout(): void
     {
         $this->assertTrue($this->View->isAutoLayoutEnabled());

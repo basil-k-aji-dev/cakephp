@@ -290,9 +290,6 @@ class SocketTest extends TestCase
         $this->assertInstanceOf(SocketException::class, $e);
     }
 
-    /**
-     * testEnableCryptoSocketExceptionNoTls
-     */
     public function testEnableCryptoSocketExceptionNoTls(): void
     {
         $configNoSslOrTls = ['host' => 'localhost', 'port' => 80, 'timeout' => 1];
@@ -347,9 +344,6 @@ class SocketTest extends TestCase
         }
     }
 
-    /**
-     * testEnableCryptoBadMode
-     */
     public function testEnableCryptoBadMode(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -359,9 +353,6 @@ class SocketTest extends TestCase
         $this->Socket->disconnect();
     }
 
-    /**
-     * testEnableCrypto
-     */
     public function testEnableCrypto(): void
     {
         $this->connectSocketToSslTls();
@@ -370,9 +361,6 @@ class SocketTest extends TestCase
         $this->assertTrue($result);
     }
 
-    /**
-     * testEnableCryptoExceptionEnableTwice
-     */
     public function testEnableCryptoExceptionEnableTwice(): void
     {
         $this->expectException(SocketException::class);
@@ -384,9 +372,6 @@ class SocketTest extends TestCase
         });
     }
 
-    /**
-     * testEnableCryptoExceptionDisableTwice
-     */
     public function testEnableCryptoExceptionDisableTwice(): void
     {
         $this->expectException(SocketException::class);
@@ -405,9 +390,6 @@ class SocketTest extends TestCase
         $this->assertTrue($this->Socket->isEncrypted());
     }
 
-    /**
-     * testEnableCryptoEnableStatus
-     */
     public function testEnableCryptoEnableStatus(): void
     {
         $this->connectSocketToSslTls();
@@ -474,9 +456,6 @@ class SocketTest extends TestCase
         $this->assertArrayNotHasKey('ssl_verify_depth', $socket->getConfig());
     }
 
-    /**
-     * test connect to a unix file socket
-     */
     public function testConnectToUnixFileSocket(): void
     {
         $socketName = 'unix:///tmp/test.socket';

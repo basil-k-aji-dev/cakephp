@@ -1288,9 +1288,6 @@ class SqlserverSchemaDialectTest extends TestCase
         );
     }
 
-    /**
-     * test dropSql
-     */
     public function testDropSql(): void
     {
         $driver = $this->getMockedDriver();

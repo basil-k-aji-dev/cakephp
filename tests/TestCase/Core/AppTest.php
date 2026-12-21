@@ -40,8 +40,6 @@ class AppTest extends TestCase
     }
 
     /**
-     * testClassName
-     *
      * $checkCake and $existsInCake are derived from the input parameters
      *
      * @param string $class Class name
@@ -93,8 +91,6 @@ class AppTest extends TestCase
     }
 
     /**
-     * testShortName
-     *
      * @param string $class Class name
      * @param string $type Class type
      * @param string $suffix Class suffix
@@ -109,9 +105,6 @@ class AppTest extends TestCase
         $this->assertSame($expected, $return);
     }
 
-    /**
-     * testShortNameWithNestedAppNamespace
-     */
     public function testShortNameWithNestedAppNamespace(): void
     {
         static::setAppNamespace('TestApp/Nested');
@@ -138,8 +131,6 @@ class AppTest extends TestCase
     }
 
     /**
-     * classNameProvider
-     *
      * Return test permutations for testClassName method. Format:
      *  className
      *  type

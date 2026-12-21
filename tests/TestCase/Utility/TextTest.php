@@ -288,9 +288,6 @@ class TextTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * test Clean Insert
-     */
     public function testCleanInsert(): void
     {
         $result = Text::cleanInsert('{incomplete}', [
@@ -5174,9 +5171,6 @@ This is a new sentence which is manually newlined, but is so long it needs two l
         $this->assertSame("\xff\x00\x00\x80\x80", Text::ascii([-1, -256, 0x20000]));
     }
 
-    /**
-     * testparseFileSize
-     */
     #[DataProvider('filesizes')]
     public function testParseFileSize(array $params, int|string $expected): void
     {
@@ -5184,9 +5178,6 @@ This is a new sentence which is manually newlined, but is so long it needs two l
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * testparseFileSizeException
-     */
     public function testParseFileSizeException(): void
     {
         $this->expectException(InvalidArgumentException::class);

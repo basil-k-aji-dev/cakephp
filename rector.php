@@ -19,6 +19,8 @@ return RectorConfig::configure()
         cacheDirectory: $cacheDir,
     )
 
+    ->reportUnusedSkips()
+
     ->withPhpSets()
     ->withAttributesSets()
 
@@ -38,28 +40,21 @@ return RectorConfig::configure()
         \Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector::class,
         \Rector\CodeQuality\Rector\Include_\AbsolutizeRequireAndIncludePathRector::class,
         \Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector::class,
-        \Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector::class,
-        \Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector::class,
         \Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector::class,
-        \Rector\DeadCode\Rector\Cast\RecastingRemovalRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector::class => [
-            __DIR__ . '/tests/test_app',
+            __DIR__ . '/tests/test_app/TestApp/Controller/TestController.php',
+            __DIR__ . '/tests/test_app/TestApp/Attribute/Resolver/Fixture/TestController.php',
         ],
         \Rector\DeadCode\Rector\ClassMethod\RemoveNullTagValueNodeRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedConstructorParamRector::class,
         \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector::class => [
-            __DIR__ . '/tests/test_app',
-        ],
-        \Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector::class => [
-            __DIR__ . '/tests/TestCase/Database/Expression/QueryExpressionTest.php',
-            __DIR__ . '/tests/TestCase/ORM/Query/QueryRegressionTest.php',
+            __DIR__ . '/tests/test_app/TestApp/Controller/TestController.php',
+            __DIR__ . '/tests/test_app/TestApp/Attribute/Resolver/Fixture/TestController.php',
         ],
         \Rector\DeadCode\Rector\Node\RemoveNonExistingVarAnnotationRector::class,
         \Rector\Php56\Rector\FuncCall\PowToExpRector::class,
-        \Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector::class,
         \Rector\Php81\Rector\Property\ReadOnlyPropertyRector::class,
         \Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector::class,
-        \Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector::class,
         \Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector::class,
         \Rector\TypeDeclaration\Rector\Closure\AddClosureNeverReturnTypeRector::class,
         \Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector::class,
@@ -68,17 +63,13 @@ return RectorConfig::configure()
 
         // Manual - only appliable for part of the code
         \Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector::class,
-        \Rector\DeadCode\Rector\Expression\RemoveDeadStmtRector::class,
+        \Rector\DeadCode\Rector\Expression\RemoveDeadStmtRector::class => [
+            __DIR__ . '/tests/TestCase/View/CellTest.php',
+            __DIR__ . '/tests/TestCase/Http/ServerRequestTest.php',
+            __DIR__ . '/tests/TestCase/Http/MessageTraitTest.php',
+            __DIR__ . '/tests/TestCase/ORM/EntityTest.php',
+        ],
         \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [
-            // class_alias() names, read as strings by contrib/validate-deprecation-aliases.php
-            __DIR__ . '/src/Console/Helper/BannerHelper.php',
-            __DIR__ . '/src/Console/Helper/ProgressHelper.php',
-            __DIR__ . '/src/Console/Helper/TableHelper.php',
-            __DIR__ . '/src/Console/Helper/TreeHelper.php',
-            __DIR__ . '/src/Controller/ControllerFactory.php',
-            __DIR__ . '/src/I18n/Date.php',
-            __DIR__ . '/src/I18n/DateTime.php',
-            __DIR__ . '/src/ORM/Query.php',
             // tests of class names and callables given as strings
             __DIR__ . '/tests/TestCase/Container/Definition/DefinitionAggregateTest.php',
             __DIR__ . '/tests/TestCase/Database/Query/SelectQueryTest.php',
@@ -100,6 +91,9 @@ return RectorConfig::configure()
         // New in rector 2.8
         \Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector::class,
         \Rector\TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector::class => [
-            __DIR__ . '/*/Controller/*',
+            __DIR__ . '/tests/test_app/TestApp/Controller/CakesController.php',
+            __DIR__ . '/tests/test_app/TestApp/Controller/PostsController.php',
+            __DIR__ . '/tests/test_app/TestApp/Controller/ThemePostsController.php',
+            __DIR__ . '/tests/test_app/TestApp/Controller/ViewPostsController.php',
         ],
     ]);

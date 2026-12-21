@@ -43,9 +43,6 @@ class ResponseEmitterTest extends TestCase
      */
     protected $emitter;
 
-    /**
-     * setup
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -75,9 +72,6 @@ class ResponseEmitterTest extends TestCase
             });
     }
 
-    /**
-     * teardown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

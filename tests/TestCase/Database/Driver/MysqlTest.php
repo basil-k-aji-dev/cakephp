@@ -43,9 +43,6 @@ class MysqlTest extends TestCase
      */
     protected string $driverName = 'Mysql';
 
-    /**
-     * setup
-     */
     protected function setup(): void
     {
         parent::setUp();
@@ -150,9 +147,6 @@ class MysqlTest extends TestCase
         $driver->connect();
     }
 
-    /**
-     * Test schema
-     */
     public function testSchema(): void
     {
         $connection = ConnectionManager::get('test');
@@ -160,9 +154,6 @@ class MysqlTest extends TestCase
         $this->assertEquals($config['database'], $connection->getDriver()->schema());
     }
 
-    /**
-     * Test isConnected
-     */
     public function testIsConnected(): void
     {
         $driver = $this->getDriver();

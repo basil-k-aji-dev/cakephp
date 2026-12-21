@@ -423,7 +423,10 @@ trait CollectionTrait
         $mapper = fn($value, $key, MapReduce $mr) => $mr->emitIntermediate($value, $callback($value));
         $reducer = fn($values, $key, MapReduce $mr) => $mr->emit(count($values), $key);
 
-        return $this->newCollection(new MapReduce($this->unwrap(), $mapper, $reducer)); // @phpstan-ignore return.type
+        /** @var \Cake\Collection\CollectionInterface<mixed, int> $result */
+        $result = $this->newCollection(new MapReduce($this->unwrap(), $mapper, $reducer));
+
+        return $result;
     }
 
     /**
@@ -557,7 +560,7 @@ trait CollectionTrait
 
         $iterator = $this->optimizeUnwrap();
         if (is_array($iterator)) {
-            return $this->newCollection(array_slice($iterator, $length * -1));
+            return $this->newCollection(array_slice($iterator, $length * -1, preserve_keys: true));
         }
 
         if ($iterator instanceof Countable) {
@@ -883,7 +886,10 @@ trait CollectionTrait
      */
     public function compile(bool $keepKeys = true): CollectionInterface
     {
-        return $this->newCollection($this->toArray($keepKeys));
+        /** @var ($keepKeys is true ? \Cake\Collection\CollectionInterface<TKey, TValue> : \Cake\Collection\CollectionInterface<int, TValue>) $result */
+        $result = $this->newCollection($this->toArray($keepKeys));
+
+        return $result;
     }
 
     /**
@@ -1041,8 +1047,8 @@ trait CollectionTrait
      */
     public function chunk(int $chunkSize): CollectionInterface
     {
-        // @phpstan-ignore return.type
-        return $this->map(function ($v, $k, Iterator $iterator) use ($chunkSize): array {
+        /** @var \Cake\Collection\CollectionInterface<TKey, array<TValue>> $result */
+        $result = $this->map(function ($v, $k, Iterator $iterator) use ($chunkSize): array {
             $values = [$v];
             for ($i = 1; $i < $chunkSize; $i++) {
                 $iterator->next();
@@ -1054,6 +1060,8 @@ trait CollectionTrait
 
             return $values;
         });
+
+        return $result;
     }
 
     /**
@@ -1140,22 +1148,23 @@ trait CollectionTrait
     public function cartesianProduct(?callable $operation = null, ?callable $filter = null): CollectionInterface
     {
         if ($this->isEmpty()) {
-            return $this->newCollection([]); // @phpstan-ignore return.type
+            /** @var \Cake\Collection\CollectionInterface<int, array<mixed>> $collection */
+            $collection = $this->newCollection([]);
+
+            return $collection;
         }
 
         $collectionArrays = [];
         $collectionArraysKeys = [];
         $collectionArraysCounts = [];
 
+        /** @var array<mixed> $value */
         foreach ($this->toList() as $value) {
-            /** @phpstan-ignore argument.type (cartesianProduct requires array values) */
             $valueCount = count($value);
-            /** @phpstan-ignore argument.type */
             if ($valueCount !== count($value, COUNT_RECURSIVE)) {
                 throw new LogicException('Cannot find the cartesian product of a multidimensional array');
             }
 
-            /** @phpstan-ignore argument.type (cartesianProduct requires array values) */
             $collectionArraysKeys[] = array_keys($value);
             $collectionArraysCounts[] = $valueCount;
             $collectionArrays[] = $value;
@@ -1170,7 +1179,7 @@ trait CollectionTrait
 
         while ($changeIndex !== 0 || $currentIndexes[0] !== $collectionArraysCounts[0]) {
             $currentCombination = array_map(
-                function ($value, array $keys, int $index) {
+                function (array $value, array $keys, int $index) {
                     return $value[$keys[$index]];
                 },
                 $collectionArrays,
@@ -1194,7 +1203,10 @@ trait CollectionTrait
             }
         }
 
-        return $this->newCollection($result); // @phpstan-ignore return.type
+        /** @var \Cake\Collection\CollectionInterface<int, array<mixed>> $collection */
+        $collection = $this->newCollection($result);
+
+        return $collection;
     }
 
     /**
@@ -1205,12 +1217,12 @@ trait CollectionTrait
      */
     public function transpose(): CollectionInterface
     {
+        /** @var array<int, array<mixed>> $arrayValue */
         $arrayValue = $this->toList();
         /** @phpstan-ignore argument.type (transpose requires array values) */
         $length = count(current($arrayValue));
         $result = [];
         foreach ($arrayValue as $row) {
-            /** @phpstan-ignore argument.type (transpose requires array values) */
             if (count($row) !== $length) {
                 throw new LogicException('Child arrays do not have even length');
             }
@@ -1220,7 +1232,10 @@ trait CollectionTrait
             $result[] = array_column($arrayValue, $column);
         }
 
-        return $this->newCollection($result); // @phpstan-ignore return.type
+        /** @var \Cake\Collection\CollectionInterface<int, array<mixed>> $collection */
+        $collection = $this->newCollection($result);
+
+        return $collection;
     }
 
     /**

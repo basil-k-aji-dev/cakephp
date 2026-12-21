@@ -359,9 +359,6 @@ class AssetTest extends TestCase
         $this->assertSame('/img/cake.icon.png', $result);
     }
 
-    /**
-     * test css
-     */
     public function testCss(): void
     {
         $result = Asset::cssUrl('style');

@@ -22,24 +22,16 @@ namespace Cake\Error\Debug;
 class ArrayItemNode implements NodeInterface
 {
     /**
-     * Constructor
-     *
      * @param \Cake\Error\Debug\NodeInterface $key The node for the item key
      * @param \Cake\Error\Debug\NodeInterface $value The node for the array value
      */
     public function __construct(private NodeInterface $key, private NodeInterface $value) {}
 
-    /**
-     * Get the value
-     */
     public function getValue(): NodeInterface
     {
         return $this->value;
     }
 
-    /**
-     * Get the key
-     */
     public function getKey(): NodeInterface
     {
         return $this->key;

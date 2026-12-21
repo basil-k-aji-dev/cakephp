@@ -177,9 +177,6 @@ class AssertHtmlTest extends TestCase
         $this->assertHtml($pattern, $input);
     }
 
-    /**
-     * testNumericValuesInExpectationForAssertHtml
-     */
     public function testNumericValuesInExpectationForAssertHtml(): void
     {
         $value = 220985;

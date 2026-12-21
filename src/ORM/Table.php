@@ -382,7 +382,7 @@ class Table implements
     {
         if ($this->table === null) {
             $table = namespaceSplit(static::class);
-            $table = substr((string)array_last($table), 0, -5) ?: $this->alias;
+            $table = substr(array_last($table), 0, -5) ?: $this->alias;
             if (!$table) {
                 throw new CakeException(
                     'You must specify either the `alias` or the `table` option for the constructor.',
@@ -414,7 +414,7 @@ class Table implements
     {
         if ($this->alias === null) {
             $alias = namespaceSplit(static::class);
-            $alias = substr((string)array_last($alias), 0, -5) ?: $this->table;
+            $alias = substr(array_last($alias), 0, -5) ?: $this->table;
             if (!$alias) {
                 throw new CakeException(
                     'You must specify either the `alias` or the `table` option for the constructor.',
@@ -1430,7 +1430,7 @@ class Table implements
      *  'group_1' => [
      *      1 => 'value for id 1',
      *      2 => 'value for id 2',
-     *  ]
+     *  ],
      *  'group_2' => [
      *      4 => 'value for id 4'
      *  ]

@@ -1165,9 +1165,6 @@ class RouteBuilderTest extends TestCase
         $this->assertTrue($this->collection->middlewareExists('test'));
     }
 
-    /**
-     * Test middleware group
-     */
     public function testMiddlewareGroup(): void
     {
         $func = function (): void {};

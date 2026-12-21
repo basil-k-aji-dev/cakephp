@@ -240,7 +240,7 @@ class MultiCheckboxWidget extends BasicWidget
 
         if ($checkbox['checked']) {
             $selectedClass = $this->templates->format('selectedClass', []);
-            $labelAttrs = (array)$this->templates->addClass($labelAttrs, $selectedClass);
+            $labelAttrs = $this->templates->addClass($labelAttrs, $selectedClass);
         }
 
         $label = $this->label->render($labelAttrs, $context);

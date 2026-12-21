@@ -130,8 +130,6 @@ abstract class Query implements ExpressionInterface, Stringable
     protected ?WeakMap $visitedExpressions = null;
 
     /**
-     * Constructor.
-     *
      * @param \Cake\Database\Connection $connection The connection
      * object to be used for transforming and executing this query
      */
@@ -821,7 +819,7 @@ abstract class Query implements ExpressionInterface, Stringable
      *     'author_id' => notEquals(1),
      *     'OR' => ['published' => true, 'posted' => lessThan(new DateTime('now'))],
      *     'NOT' => ['title' => 'Hello']
-     * ], ['published' => boolean, 'posted' => 'datetime']
+     * ], ['published' => 'boolean', 'posted' => 'datetime']);
      * ```
      *
      * The previous example produces:
@@ -1088,7 +1086,7 @@ abstract class Query implements ExpressionInterface, Stringable
      * ### Examples:
      *
      * ```
-     * $query->where(['title' => 'Hello World')->andWhere(['author_id' => 1]);
+     * $query->where(['title' => 'Hello World'])->andWhere(['author_id' => 1]);
      * ```
      *
      * Will produce:

@@ -222,9 +222,6 @@ class InflectorTest extends TestCase
         ],
     ];
 
-    /**
-     * tearDown
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -477,9 +474,6 @@ class InflectorTest extends TestCase
         );
     }
 
-    /**
-     * testInflectingMultiWordIrregulars
-     */
     public function testInflectingMultiWordIrregulars(): void
     {
         // unset the default rules in order to avoid them possibly matching
